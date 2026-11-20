@@ -81,7 +81,8 @@ int count_neighbors(t_game* game, int i, int j)
 
 			int ni = i + di;
 			int nj = j + dj;
-			if((ni >= 0) && (nj >=0) && (ni < game->height) && (nj < game->width)) {
+			if((ni >= 0) && (nj >=0) && (ni < game->height) 
+			&& (nj < game->width)) {
 				if(game->board[ni][nj] == game->alive)
 					count++;
 			}

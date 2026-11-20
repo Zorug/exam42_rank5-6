@@ -84,19 +84,19 @@ void fill_board(t_game* game)
 		{
 		case 'w':                       /* cima: a linha diminui */
 			if(game->i > 0)             /* so move se nao estiver no topo */
-			game->i--;
+				game->i--;
 			break;
 		case 's':                       /* baixo: a linha aumenta */
 			if(game->i < (game->height - 1))   /* so move se nao estiver na ultima linha */
-			game->i++;
+				game->i++;
 			break;
 		case 'a':                       /* esquerda: a coluna diminui */
 			if(game->j > 0)             /* so move se nao estiver na primeira coluna */
-			game->j--;
+				game->j--;
 			break;
 		case 'd':                       /* direita: a coluna aumenta */
 			if(game->j < (game->width - 1))    /* so move se nao estiver na ultima coluna */
-			game->j++;
+				game->j++;
 			break;
 		case 'x':                       /* inverte o estado da caneta: 0 -> 1 ou 1 -> 0 */
 			game->draw = !(game->draw);
@@ -114,7 +114,8 @@ void fill_board(t_game* game)
 		{
 			/* verificacao de seguranca para nunca escrever fora da matriz
 			   (os limites ja sao garantidos no switch acima) */
-			if((game->i >= 0 )&& (game->i < game->height) && (game->j >= 0) && (game->j < game->width))
+			if((game->i >= 0 )&& (game->i < game->height) 
+			&& (game->j >= 0) && (game->j < game->width))
 				game->board[game->i][game->j] = game->alive;
 		}
 		/* NOTA: 'flag' so e declarada a 0 uma vez, antes do ciclo, e nunca
